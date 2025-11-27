@@ -1,0 +1,204 @@
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна 5</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header"><h1>Вайтран</h1></div>
+    <div class="container">
+        <div class="block2 content-block"><p>Вайтран - одне з п'яти найбільших міст Скайріма. Розташований на рівнині, зайнятий тундрою. Є столицею, що у східній частині однойменного володіння.</p><p>Місто розділене на три райони: Рівнинний, Вітряний та Хмарний. Ринок, торгові лавки, таверни, казарми міської варти та доступний для купівлі Дім теплих вітрів знаходяться у Рівнинному районі. У Вітряному районі розташовані храм Кінарет, зал мертвих, Йоррваскр, Небесна кузня, статуя Талоса та місцева визначна пам’ятка — священне дерево Златолист. Жителі мешкають в обох частинах міста. На вершині пагорба, у так званому Хмарному районі, височіє Драконій Предел, де проживає ярл і його свита. Там же розташована й в'язниця.</p><p>Загалом життя мешканців міста просте та суворе. Укріплення, дерев'яні та кам'яні стіни, частокіл і перевага позиції на великій скелі, яка височіє над степом навколишнього міста, надійно захищають від диких звірів і бандитів.</p></div>
+        <div class="block3 content-block"><p>Вайтран вважається нейтральною територією, але під час громадянської війни ярл Балгруф Старший прийме підтримку Імперії.</p><p><span class="italic">"Це місто розташоване майже в самому центрі Скайріма, що добре, адже до нього можна досить швидко дістатися будь-якого місця. Вайтран, що розкинувся на скелястому пагорбі, височить над навколишніми зеленими луками. Високі дерев'яні стіни охороняють його мешканців від вовків, мамонтів та інших небезпек ззовні" — "Вайтран: путівник для джентльменів"</span></p><p>З цієї причини місто має стратегічне значення для обох сторін конфлікту — Імперського легіону та повстанців Братів Бурі, які намагаються підкорити Вайтран і зробити ярлом міста Вігнара Сіру Гриву. Брати Бурі спробують узяти місто штурмом, що неминуче призведе до руйнувань. У разі їхньої перемоги Вайтран, як символічний прапор, стане для повстанців оперативним штабом, який найкраще показує, що означає бути "справжнім нордом".</p></div>
+        <div class="group">
+            <div class="block4 content-block"></div>
+            <div class="sub-columns">
+                <div class="block5 content-block"><p>Вайтран був заснований 22-ма Соратниками з П'яти сотень Ісграмора під проводом капітана Йіка Річкового.</p><p>Соратники побудували поряд з Небесною кузнею великий бенкетний зал, Йоррваскр, який довгий час був єдиною будівлею на схилі гори. Саме місто Вайтран було збудовано біля Йоррваскра, яке приваблювало воїнів з усього Тамріеля.</p><p>Тепер Вайтран — велике місто, де зберігається атмосфера маленького нордського села. Географічне розташування та легкий доступ роблять його одним із найуспішніших міст у торгівлі.</p></div>
+                <div class="block6 content-block"><p>У навколишній місцевості Вайтрана домінує висока фортеця — Драконячий Предел. Її історію можна простежити ще з Першої епохи, коли король Олаф Одноокий переміг великого дракона Нумінекса у легендарній дуелі криків на вершині гори Антор і повернувся до молодого міста з полоненим драконом. Тоді невелику будівлю перебудували у величну фортецю, щоб використовувати її як клітку для Нумінекса, і відповідно перейменували. Голова дракона й досі прикрашає зал Драконячого Пределу.</p><p>Ород є домом для двох великих кланів: Сірих Грив та Синів Битви. Колись вони були добрими друзями, але тепер є найлютішими ворогами.</p></div>
+            </div>
+        </div>
+    </div>
+    <div class="footer"><h1>Довакін - тан Вайтрана</h1></div>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const block1 = document.querySelector('.header'); 
+    const block4 = document.querySelector('.block4');
+    const block5 = document.querySelector('.block5');
+    const block6 = document.querySelector('.block6');
+    function swapContent() {
+        const content1 = block1.innerHTML;
+        const content6 = block6.innerHTML;
+        block1.innerHTML = content6;
+        block6.innerHTML = content1;
+    }
+    swapContent();
+    function calculateCircleArea() {
+        const radius = 10; 
+        const area = Math.PI * Math.pow(radius, 2);
+        const p = document.createElement('p');
+        p.innerText = `Площа кола (R=${radius}): ${area.toFixed(2)}`;
+        p.style.fontWeight = "bold";
+        block5.appendChild(p);
+    }
+    calculateCircleArea();
+    function setCookie(name, val) { document.cookie = `${name}=${val}; max-age=604800`; }
+    function getCookie(name) {
+        let matches = document.cookie.match(new RegExp("(?:^|; )" + name.replace(/([\.$?*|{}\(\)\[\]\\\/\+^])/g, '\\$1') + "=([^;]*)"));
+        return matches ? decodeURIComponent(matches[1]) : undefined;
+    }
+    function deleteCookie(name) { document.cookie = `${name}=; max-age=-1`; }
+    function findMinDigit(num) { return Math.min(...num.toString().split('').map(Number)); }
+    const cookieName = "minDigitResult";
+    setTimeout(() => {
+        const savedVal = getCookie(cookieName);
+        if (savedVal !== undefined) {
+            const userKeep = confirm(`У cookies збережено число: "${savedVal}".\nЗберегти дані (OK) чи видалити (Скасувати)?`);
+            if (userKeep) {
+                alert("Дані збережено. Для коректної роботи перезавантажте сторінку.");
+            } else {
+                deleteCookie(cookieName);
+                location.reload(); 
+            }
+        } else {
+            renderDigitForm();
+        }
+    }, 200); 
+    function renderDigitForm() {
+        const formBox = document.createElement('div');
+        formBox.style.borderTop = "1px solid white";
+        formBox.style.marginTop = "10px";
+        formBox.innerHTML = `
+            <p>Завдання 3: Мін. цифра</p>
+            <input type="number" id="digitInput" placeholder="Число" style="width: 100%; margin-bottom: 5px;">
+            <button id="digitBtn" style="width: 100%; cursor: pointer;">Знайти</button>
+        `;
+        block5.appendChild(formBox);
+        document.getElementById('digitBtn').addEventListener('click', () => {
+            const val = document.getElementById('digitInput').value;
+            if (val) {
+                const min = findMinDigit(val);
+                alert(`Мінімальна цифра: ${min}`);
+                setCookie(cookieName, min);
+                if(getCookie(cookieName) === undefined) {
+                    alert("Браузер блокує Cookies (локальний файл). Спробуйте Firefox.");
+                } else {
+                    if(confirm("Дані записано. Перезавантажити сторінку для перевірки?")) {
+                        location.reload();
+                    }
+                }
+            } else {
+                alert("Введіть число.");
+            }
+        });
+    }
+    const storedColor = localStorage.getItem('block6Color');
+    if(storedColor) {
+        block6.style.color = storedColor;
+        block6.querySelectorAll('*').forEach(el => el.style.color = storedColor);
+    }
+    const selDiv = document.createElement('div');
+    selDiv.innerHTML = `<input id="colorInp" value="Виділи мене" style="width:100%; color:black; margin-top:5px;">`;
+    block6.appendChild(selDiv);
+    document.getElementById('colorInp').addEventListener('select', () => {
+        const c = prompt("Введіть колір (наприклад yellow):");
+        if(c) {
+            localStorage.setItem('block6Color', c);
+            block6.style.color = c;
+            block6.querySelectorAll('*').forEach(el => el.style.color = c);
+        }
+    });
+    const allBlocks = [
+        document.querySelector('.header'),   
+        document.querySelector('.block2'),   
+        document.querySelector('.block3'),   
+        document.querySelector('.block4'),   
+        document.querySelector('.block5'),   
+        document.querySelector('.block6'),   
+        document.querySelector('.footer')    
+    ];
+    function getBlockKey(blockElement) {
+        const id = blockElement.classList[0]; 
+        return 'table_data_' + id;
+    }
+    allBlocks.forEach(block => {
+        if(block) {
+            const key = getBlockKey(block);
+            localStorage.removeItem(key);
+        }
+    });
+    allBlocks.forEach(block => {
+        if(block) {
+            block.addEventListener('mouseenter', () => {
+                moveTableFormTo(block);
+            });
+        }
+    });
+    function moveTableFormTo(targetBlock) {
+        if (targetBlock.querySelector('#dynamic-table-form')) return;
+        const existingForm = document.getElementById('dynamic-table-form');
+        if (existingForm) {
+            existingForm.remove();
+        }
+        const formDiv = document.createElement('div');
+        formDiv.id = 'dynamic-table-form';
+        formDiv.style.marginTop = '10px';
+        formDiv.style.border = '2px dashed yellow';
+        formDiv.style.padding = '5px';
+        formDiv.style.backgroundColor = 'rgba(0,0,0,0.8)';
+        formDiv.style.position = 'relative'; 
+        formDiv.style.zIndex = '1000';
+        formDiv.innerHTML = `
+            <p style="font-size:14px; margin: 0 0 5px 0; color: white;">Додати в цей блок:</p>
+            <input id="tabInp" type="text" style="width:100%; color:black;" placeholder="Текст">
+            <button id="addTableBtn" style="width:100%; color:black; cursor:pointer; margin-top:3px;">Зберегти</button>
+        `;
+        targetBlock.appendChild(formDiv);
+        document.getElementById('addTableBtn').addEventListener('click', (e) => {
+            e.stopPropagation(); 
+            const txt = document.getElementById('tabInp').value;
+            if(!txt) return;
+            const storageKey = getBlockKey(targetBlock);
+            let arr = JSON.parse(localStorage.getItem(storageKey)) || [];
+            arr.push(txt);
+            localStorage.setItem(storageKey, JSON.stringify(arr));
+            document.getElementById('tabInp').value = '';
+            buildTableInBlock(targetBlock, arr);
+        });
+    }
+    function buildTableInBlock(block, data) {
+        const old = block.querySelector('.dyn-table');
+        if(old) old.remove();
+        const tbl = document.createElement('table');
+        tbl.className = 'dyn-table';
+        tbl.style.cssText = "width:100%; border:1px solid white; margin-top:10px; color:white; border-collapse: collapse; background: rgba(0,0,0,0.5);";
+        if (data.length % 2 !== 0) {
+            const tr = document.createElement('tr');
+            data.forEach(d => {
+                const td = document.createElement('td');
+                td.innerText = d;
+                td.style.border = "1px solid white";
+                td.style.padding = "5px";
+                tr.appendChild(td);
+            });
+            tbl.appendChild(tr);
+        } else {
+            const tr1 = document.createElement('tr');
+            const tr2 = document.createElement('tr');
+            const mid = Math.ceil(data.length / 2);
+            data.forEach((d, i) => {
+                const td = document.createElement('td');
+                td.innerText = d;
+                td.style.border = "1px solid white";
+                td.style.padding = "5px";
+                if(i < mid) tr1.appendChild(td);
+                else tr2.appendChild(td);
+            });
+            tbl.appendChild(tr1);
+            tbl.appendChild(tr2);
+        }
+        block.appendChild(tbl);
+    }
+});
+</script>
+</body>
+</html>
